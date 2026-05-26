@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Fortune Casino</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- BACKGROUND EFFECTS -->
+    <!-- ========================= -->
+
+    <div class="bg-glow glow1"></div>
+    <div class="bg-glow glow2"></div>
+    <div class="bg-glow glow3"></div>
+
+    <!-- ========================= -->
+    <!-- NAVBAR -->
+    <!-- ========================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            FAKE <span>FORTUNE</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Slots</a></li>
+            <li><a href="#">VIP</a></li>
+            <li><a href="#">Jackpot</a></li>
+            <li><a href="#">Leaderboard</a></li>
+        </ul>
+
+        <div class="nav-btn">
+            <button>PLAY NOW</button>
+        </div>
+
+    </nav>
+
+    <!-- ========================= -->
+    <!-- HERO -->
+    <!-- ========================= -->
+
+    <section class="hero">
+
+        <div class="hero-left">
+
+            <h1>
+                SPIN THE <span>LUCK</span>
+            </h1>
+
+            <p>
+                Welcome to the craziest neon casino on the internet.
+                Spin the machine, unlock jackpots, and become a fake millionaire.
+                Everything glows. Everything spins. Everything feels legendary.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="main-btn">
+                    START SPINNING
+                </button>
+
+                <button class="secondary-btn">
+                    DAILY BONUS
+                </button>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <h2>{{ balance }}$</h2>
+                    <p>Player Balance</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2>{{ fake_players }}</h2>
+                    <p>Players Online</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2>{{ lucky_number }}</h2>
+                    <p>Lucky Number</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2>{{ daily_bonus }}$</h2>
+                    <p>Daily Bonus</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ========================= -->
+        <!-- SLOT MACHINE -->
+        <!-- ========================= -->
+
+        <div class="slot-container">
+
+            <div class="casino-top-light"></div>
+
+            <div class="slot-machine">
+
+                <div class="slot-header">
+
+                    <h2>
+                        MEGA JACKPOT MACHINE
+                    </h2>
+
+                    <p>
+                        Neon powered luck engine
+                    </p>
+
+                </div>
+
+                <div class="slot-reels">
+
+                    <div class="reel">
+                        {{ reels[0] }}
+                    </div>
+
+                    <div class="reel">
+                        {{ reels[1] }}
+                    </div>
+
+                    <div class="reel">
+                        {{ reels[2] }}
+                    </div>
+
+                </div>
+
+                <div class="jackpot-text">
+
+                    {{ jackpot }}
+
+                </div>
+
+                {% if result %}
+
+                <div class="result-box">
+
+                    <h2>
+                        {{ result }}
+                    </h2>
+
+                    <p>
+                        YOU WON {{ win }}$
+                    </p>
+
+                </div>
+
+                {% endif %}
+
+                <div class="spin-button-wrapper">
+
+                    <a href="/spin">
+                        <button class="spin-btn">
+                            SPIN NOW
+                        </button>
+                    </a>
+
+                </div>
+
+                <div class="slot-footer">
+
+                    <div class="mini-box">
+                        <span>🔥</span>
+                        <p>HOT MODE</p>
+                    </div>
+
+                    <div class="mini-box">
+                        <span>💎</span>
+                        <p>VIP ACTIVE</p>
+                    </div>
+
+                    <div class="mini-box">
+                        <span>⚡</span>
+                        <p>BOOSTED LUCK</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- FEATURES -->
+    <!-- ========================= -->
+
+    <section class="features-section">
+
+        <div class="section-title">
+
+            <h1>
+                WHY PLAY HERE?
+            </h1>
+
+            <p>
+                The most insane fake casino experience ever created.
+            </p>
+
+        </div>
+
+        <div class="features-grid">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    💰
+                </div>
+
+                <h2>
+                    Fake Millions
+                </h2>
+
+                <p>
+                    Win billions of imaginary dollars and feel richer than ever.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    ⚡
+                </div>
+
+                <h2>
+                    Lightning Spins
+                </h2>
+
+                <p>
+                    Every spin feels powerful with glowing animations and neon effects.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    👑
+                </div>
+
+                <h2>
+                    VIP Energy
+                </h2>
+
+                <p>
+                    Experience elite casino vibes with futuristic styling.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🎰
+                </div>
+
+                <h2>
+                    Mega Slots
+                </h2>
+
+                <p>
+                    Triple symbols unlock giant jackpot explosions.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🔥
+                </div>
+
+                <h2>
+                    Hot Streaks
+                </h2>
+
+                <p>
+                    The machine enters hot mode when luck levels rise.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🌌
+                </div>
+
+                <h2>
+                    Neon Universe
+                </h2>
+
+                <p>
+                    Purple lights and glowing cards create the ultimate casino atmosphere.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- LEADERBOARD -->
+    <!-- ========================= -->
+
+    <section class="leaderboard-section">
+
+        <div class="section-title">
+
+            <h1>
+                TOP WINNERS
+            </h1>
+
+            <p>
+                Fake legends of the neon casino.
+            </p>
+
+        </div>
+
+        <div class="leaderboard-table">
+
+            <div class="leader-row">
+
+                <div class="leader-rank">
+                    #1
+                </div>
+
+                <div class="leader-name">
+                    ShadowKing
+                </div>
+
+                <div class="leader-win">
+                    $9,999,999
+                </div>
+
+            </div>
+
+            <div class="leader-row">
+
+                <div class="leader-rank">
+                    #2
+                </div>
+
+                <div class="leader-name">
+                    NeonGhost
+                </div>
+
+                <div class="leader-win">
+                    $8,441,000
+                </div>
+
+            </div>
+
+            <div class="leader-row">
+
+                <div class="leader-rank">
+                    #3
+                </div>
+
+                <div class="leader-name">
+                    Lucky777
+                </div>
+
+                <div class="leader-win">
+                    $7,900,000
+                </div>
+
+            </div>
+
+            <div class="leader-row">
+
+                <div class="leader-rank">
+                    #4
+                </div>
+
+                <div class="leader-name">
+                    CyberAce
+                </div>
+
+                <div class="leader-win">
+                    $6,554,300
+                </div>
+
+            </div>
+
+            <div class="leader-row">
+
+                <div class="leader-rank">
+                    #5
+                </div>
+
+                <div class="leader-name">
+                    MoonPlayer
+                </div>
+
+                <div class="leader-win">
+                    $5,700,000
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- JACKPOT -->
+    <!-- ========================= -->
+
+    <section class="jackpot-section">
+
+        <div class="jackpot-box">
+
+            <h1>
+                LIVE JACKPOT
+            </h1>
+
+            <div class="jackpot-money">
+                $99,999,999
+            </div>
+
+            <p>
+                One spin can change your fake destiny forever.
+            </p>
+
+            <button class="jackpot-btn">
+                CLAIM FORTUNE
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- TESTIMONIALS -->
+    <!-- ========================= -->
+
+    <section class="testimonial-section">
+
+        <div class="section-title">
+
+            <h1>
+                PLAYER REVIEWS
+            </h1>
+
+            <p>
+                Fake reviews from fake millionaires.
+            </p>
+
+        </div>
+
+        <div class="testimonial-grid">
+
+            <div class="testimonial-card">
+
+                <div class="stars">
+                    ⭐⭐⭐⭐⭐
+                </div>
+
+                <p>
+                    “I won fake millions and now I feel emotionally rich.”
+                </p>
+
+                <h3>
+                    - CasinoTiger
+                </h3>
+
+            </div>
+
+            <div class="testimonial-card">
+
+                <div class="stars">
+                    ⭐⭐⭐⭐⭐
+                </div>
+
+                <p>
+                    “The neon lights healed my soul.”
+                </p>
+
+                <h3>
+                    - LuckyWizard
+                </h3>
+
+            </div>
+
+            <div class="testimonial-card">
+
+                <div class="stars">
+                    ⭐⭐⭐⭐⭐
+                </div>
+
+                <p>
+                    “Best fake casino ever invented.”
+                </p>
+
+                <h3>
+                    - MoonJackpot
+                </h3>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- BONUS -->
+    <!-- ========================= -->
+
+    <section class="bonus-section">
+
+        <div class="bonus-content">
+
+            <div class="bonus-left">
+
+                <h1>
+                    DAILY VIP BONUS
+                </h1>
+
+                <p>
+                    Log in every day and unlock glowing fake rewards,
+                    premium spins, and legendary luck boosts.
+                </p>
+
+            </div>
+
+            <div class="bonus-right">
+
+                <div class="bonus-card">
+
+                    <h2>
+                        TODAY BONUS
+                    </h2>
+
+                    <div class="bonus-money">
+                        +{{ daily_bonus }}$
+                    </div>
+
+                    <button>
+                        COLLECT
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- FOOTER -->
+    <!-- ========================= -->
+
+    <footer>
+
+        <div class="footer-grid">
+
+            <div class="footer-box">
+
+                <h2>
+                    FAKE FORTUNE
+                </h2>
+
+                <p>
+                    Neon casino built for fun,
+                    glowing vibes and crazy jackpots.
+                </p>
+
+            </div>
+
+            <div class="footer-box">
+
+                <h2>
+                    Games
+                </h2>
+
+                <ul>
+                    <li>Slots</li>
+                    <li>Jackpot</li>
+                    <li>VIP Spins</li>
+                    <li>Lucky Wheel</li>
+                </ul>
+
+            </div>
+
+            <div class="footer-box">
+
+                <h2>
+                    Community
+                </h2>
+
+                <ul>
+                    <li>Discord</li>
+                    <li>VIP Club</li>
+                    <li>Events</li>
+                    <li>Tournaments</li>
+                </ul>
+
+            </div>
+
+            <div class="footer-box">
+
+                <h2>
+                    Support
+                </h2>
+
+                <ul>
+                    <li>Help Center</li>
+                    <li>FAQ</li>
+                    <li>Privacy</li>
+                    <li>Rules</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            FAKE FORTUNE CASINO © 2026 — ALL RIGHTS RESERVED
+
+        </div>
+
+    </footer>
+
+    <!-- ========================= -->
+    <!-- FLOATING COINS -->
+    <!-- ========================= -->
+
+    <div class="coin coin1">💰</div>
+    <div class="coin coin2">💎</div>
+    <div class="coin coin3">🔥</div>
+    <div class="coin coin4">👑</div>
+    <div class="coin coin5">⚡</div>
+
+    <!-- ========================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ========================= -->
+
+    <script>
+
+        const coins = document.querySelectorAll('.coin');
+
+        document.addEventListener('mousemove', (e) => {
+
+            let x = e.clientX / window.innerWidth;
+            let y = e.clientY / window.innerHeight;
+
+            coins.forEach((coin, index) => {
+
+                let speed = (index + 1) * 10;
+
+                coin.style.transform =
+                    `translate(${x * speed}px, ${y * speed}px)`;
+
+            });
+
+        });
+
+        // =========================
+        // RANDOM GLOW EFFECT
+        // =========================
+
+        setInterval(() => {
+
+            const reels = document.querySelectorAll('.reel');
+
+            reels.forEach(reel => {
+
+                reel.classList.add('active-glow');
+
+                setTimeout(() => {
+
+                    reel.classList.remove('active-glow');
+
+                }, 1000);
+
+            });
+
+        }, 3000);
+
+        // =========================
+        // RANDOM JACKPOT COUNTER
+        // =========================
+
+        let jackpot = document.querySelector('.jackpot-money');
+
+        let value = 99999999;
+
+        setInterval(() => {
+
+            value += Math.floor(Math.random() * 9999);
+
+            jackpot.innerHTML =
+                '$' + value.toLocaleString();
+
+        }, 2000);
+
+        // =========================
+        // BUTTON ANIMATION
+        // =========================
+
+        const buttons =
+            document.querySelectorAll('button');
+
+        buttons.forEach(button => {
+
+            button.addEventListener('mouseenter', () => {
+
+                button.style.transform =
+                    'scale(1.08)';
+
+            });
+
+            button.addEventListener('mouseleave', () => {
+
+                button.style.transform =
+                    'scale(1)';
+
+            });
+
+        });
+
+        // =========================
+        // FAKE ONLINE PLAYERS
+        // =========================
+
+        const statCards =
+            document.querySelectorAll('.stat-card h2');
+
+        setInterval(() => {
+
+            const randomOnline =
+                Math.floor(Math.random() * 9000) + 1000;
+
+            if(statCards[1]) {
+
+                statCards[1].innerHTML =
+                    randomOnline;
+
+            }
+
+        }, 4000);
+
+        // =========================
+        // RANDOM TITLE CHANGE
+        // =========================
+
+        const titles = [
+
+            "🔥 JACKPOT ACTIVE!",
+            "💎 VIP MODE ENABLED!",
+            "⚡ MEGA WIN READY!",
+            "🎰 SPIN FOR FORTUNE!",
+            "👑 CASINO ENERGY!"
+
+        ];
+
+        setInterval(() => {
+
+            document.title =
+                titles[
+                    Math.floor(
+                        Math.random() * titles.length
+                    )
+                ];
+
+        }, 3000);
+
+    </script>
+
+</body>
+</html>
